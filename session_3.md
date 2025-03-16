@@ -9,7 +9,7 @@
 ---
 
 
-**rendering phase**
+## **rendering phase**
 [参照](https://medium.com/@ahmeddhus/addpostframecallback-vs-endofframe-then-in-widgetsbinding-with-rendering-a8ed5d527669)
 
 > 1. Layout phase: During the layout phase, the dimensions and positions of the widgets are calculated. it ensures that the widgets are properly positioned and sized on the screen.
@@ -17,11 +17,11 @@
 > 3. Compositing phase: The compositing phase takes the painted widgets and combines them into a single image that can be displayed on the screen.
 > 4. Rasterizing phase: in this final phase, the engine receives the updated layer tree containing the drawing instructions and converts them into pixels. in other words, the scene is displayed on the screen as a matrix of pixels.
 
-session_3の課題に以下の要件があります。
+## session_3の課題に以下の要件があります。
 > 新しい画面が表示されたら、0.5 秒後に前回まで作っていた画面に遷移する
 > - ヒントとして、[WidgetsBinding.instance.endOfFrame](https://api.flutter.dev/flutter/scheduler/SchedulerBinding/endOfFrame.html) を利用すると、画面のレイアウトの計算が終わって描画されはじめたタイミングで処理を実行することができます。
 
-**ここで、frameとはどういうもの？以下、claudeより**
+## **ここで、frameとはどういうもの？以下、claudeより**
 
 フレームとは時間の単位
 フレームは「画面が更新される瞬間」を意味します。モバイルデバイスでは通常、1秒間に60回（60 FPS）または120回（120 FPS）画面が更新されます。つまり、何もしなくても1秒間に60〜120のフレームが常に生成され続けています。
@@ -67,7 +67,7 @@ UIに変更がなければ、これらの後続フレームでは実際の再描
 フレームはアプリの実行中常に存在し続け、それはウィジェットの複雑さや状態の変化とは独立しています。フレームは時間の流れを表す概念であり、画面の更新サイクルそのものを指します。
 
 ---
-**`addPostFrameCallBack` vs `endOfFrame.then`**
+## **`addPostFrameCallBack` vs `endOfFrame.then`**
 [参照](https://medium.com/@ahmeddhus/addpostframecallback-vs-endofframe-then-in-widgetsbinding-with-rendering-a8ed5d527669)
 
 以下、Claudeより
@@ -75,13 +75,13 @@ UIに変更がなければ、これらの後続フレームでは実際の再描
 両者のタイミングは基本的に同じですが、実装方法の違いから細かい挙動の違いがあります。addPostFrameCallbackはより単純で直接的なコールバック登録であり、endOfFrame.thenはFutureベースの非同期処理との統合に適しています。どちらを選ぶかは、コードの構造や好みに応じて決めるとよいでしょう。
 
 ---
-**iosアプリのライフサイクルイベントの確認方法**
+## **iosアプリのライフサイクルイベントの確認方法**
 [参照サンプルコード](https://github.com/Zheng-yuhao/yumemi_flutter_tranning_project/blob/main/lib/session_1/weather_screen.dart#L23)
 
 stateを`WidgetsBindingObserver`継承することで、`didChangeAppLifecycleState()`をoverrideすることができるので、この中で今の`AppLifecycleState`の確認ができます。
 
 ---
-**エラー**
+## **エラー**
 
 ```
 Launching lib/main.dart on iPhone 16 in debug mode...
